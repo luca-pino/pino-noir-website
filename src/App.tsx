@@ -14,6 +14,29 @@ import { BookingForm } from '@/components/booking-form';
 const instagramUrl = 'https://www.instagram.com/_pinonoir_/';
 const bandcampUrl = 'https://lucapino.bandcamp.com/album/the-lafayette-sessions';
 
+const heroSlides = [
+  {
+    src: '/images/hero-carousel-01.jpg',
+    alt: 'Luca Pino in a rust suit posing with a guitar and rose on patterned tile',
+  },
+  {
+    src: '/images/hero-carousel-02.jpg',
+    alt: 'Luca Pino reclining with a guitar in a leopard-print room',
+  },
+  {
+    src: '/images/hero-carousel-05.jpg',
+    alt: 'Luca Pino performing guitar with upright bass in black and white',
+  },
+  {
+    src: '/images/hero-carousel-04.jpg',
+    alt: 'Luca Pino performing guitar under magenta and blue stage lights',
+  },
+  {
+    src: '/images/hero-carousel-06.jpg',
+    alt: 'Luca Pino holding a guitar and a rose beside tall cacti',
+  },
+] as const;
+
 const outfitSlides = [
   {
     src: '/images/pino-noir-garage.jpg',
@@ -54,8 +77,12 @@ function StarDotBand({ className }: { className: string }) {
 }
 
 export default function App() {
+  const [heroSlide, setHeroSlide] = useState(0);
   const [outfitSlide, setOutfitSlide] = useState(0);
+  const currentHero = heroSlides[heroSlide];
   const currentOutfit = outfitSlides[outfitSlide];
+  const showPreviousHero = () => setHeroSlide((current) => (current - 1 + heroSlides.length) % heroSlides.length);
+  const showNextHero = () => setHeroSlide((current) => (current + 1) % heroSlides.length);
   const showPreviousOutfit = () => setOutfitSlide((current) => (current - 1 + outfitSlides.length) % outfitSlides.length);
   const showNextOutfit = () => setOutfitSlide((current) => (current + 1) % outfitSlides.length);
   return (
@@ -132,17 +159,55 @@ export default function App() {
           </div>
         </div>
 
-        <figure className="relative mx-5 mb-16 min-h-[34rem] self-center overflow-hidden rounded-[2rem] bg-ink shadow-[0_30px_90px_rgb(0_0_0/45%)] ring-1 ring-magenta/60 sm:mx-8 sm:min-h-[38rem] lg:mx-8 lg:mb-0 lg:h-[calc(100svh-10rem)] lg:min-h-0 lg:max-h-[56rem] lg:rounded-[2.5rem]">
+        <figure
+          className="relative mx-5 mb-16 min-h-[34rem] self-center overflow-hidden rounded-[2rem] bg-ink shadow-[0_30px_90px_rgb(0_0_0/45%)] ring-1 ring-magenta/60 sm:mx-8 sm:min-h-[38rem] lg:mx-8 lg:mb-0 lg:h-[calc(100svh-10rem)] lg:min-h-0 lg:max-h-[56rem] lg:rounded-[2.5rem]"
+          aria-roledescription="carousel"
+          aria-label="Luca Pino photo carousel"
+        >
           <StarDotBand className="inset-x-7 top-1.5 h-5 sm:inset-x-10 sm:top-2" />
           <StarDotBand className="inset-x-7 bottom-1.5 h-5 sm:inset-x-10 sm:bottom-2" />
           <div className="absolute inset-x-3 bottom-8 top-8 overflow-hidden rounded-[1.5rem] bg-ink ring-1 ring-violet/55 sm:inset-x-4 sm:bottom-10 sm:top-10 lg:rounded-[2rem]">
             <img
-              src="/images/luca-leopard-room.jpg"
-              alt="Luca Pino reclining with a guitar in a leopard-print room"
-              className="absolute inset-0 h-full w-full object-cover object-[center_44%]"
-              fetchPriority="high"
+              key={currentHero.src}
+              src={currentHero.src}
+              alt={currentHero.alt}
+              className="absolute inset-0 h-full w-full animate-[hero-fade_450ms_ease-out] object-cover object-center"
+              fetchPriority={heroSlide === 0 ? 'high' : 'auto'}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/10 lg:bg-gradient-to-r lg:from-ink/55 lg:via-transparent lg:to-transparent" />
+            <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2 sm:bottom-5 sm:right-5">
+              <button
+                type="button"
+                onClick={showPreviousHero}
+                className="grid size-10 place-items-center rounded-full border border-violet/60 bg-ink/82 text-white backdrop-blur-md transition-colors hover:border-magenta hover:bg-magenta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                aria-label="Show previous portrait"
+              >
+                <ArrowLeft className="size-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={showNextHero}
+                className="grid size-10 place-items-center rounded-full border border-violet/60 bg-ink/82 text-white backdrop-blur-md transition-colors hover:border-magenta hover:bg-magenta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                aria-label="Show next portrait"
+              >
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="absolute bottom-5 left-4 z-20 flex items-center gap-2 sm:bottom-6 sm:left-5" aria-label="Choose portrait">
+              {heroSlides.map((slide, index) => (
+                <button
+                  key={slide.src}
+                  type="button"
+                  onClick={() => setHeroSlide(index)}
+                  className={`h-2.5 rounded-full transition-all ${index === heroSlide ? 'w-8 bg-magenta' : 'w-2.5 bg-violet/60 hover:bg-violet'}`}
+                  aria-label={`Show portrait ${index + 1} of ${heroSlides.length}`}
+                  aria-current={index === heroSlide ? 'true' : undefined}
+                />
+              ))}
+            </div>
+            <span className="sr-only" aria-live="polite">
+              Portrait {heroSlide + 1} of {heroSlides.length}: {currentHero.alt}
+            </span>
           </div>
         </figure>
       </section>
