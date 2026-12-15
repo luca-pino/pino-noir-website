@@ -39,6 +39,7 @@
   --font-sans: var(--font-jost);
   --font-display: var(--font-league-spartan);
   --font-label: var(--font-league-spartan);
+  --font-kicker: var(--font-grenze-gotisch);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -50,6 +51,7 @@
 .dark {
   --font-jost: 'Jost', 'Century Gothic', 'Futura', system-ui, sans-serif;
   --font-league-spartan: 'League Spartan', 'Century Gothic', 'Futura', system-ui, sans-serif;
+  --font-grenze-gotisch: 'Grenze Gotisch', 'Copperplate', fantasy;
   --background: #050507;
   --foreground: #ffffff;
   --card: #121018;
@@ -129,11 +131,11 @@
   }
 
   .nav-link {
-    @apply font-label text-[0.73rem] font-bold uppercase tracking-[0.16em] text-paper/75 transition-colors hover:text-magenta focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet;
+    @apply font-kicker text-[0.95rem] font-extrabold uppercase leading-none tracking-[0.11em] text-paper/75 transition-colors hover:text-magenta focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet;
   }
 
   .section-kicker {
-    @apply inline-flex items-center gap-3 font-label text-[0.7rem] font-bold uppercase tracking-[0.2em];
+    @apply inline-flex items-center gap-3 font-kicker text-[0.95rem] font-extrabold uppercase tracking-[0.13em] sm:text-base;
   }
 
   .section-kicker::after {
@@ -144,7 +146,16 @@
   }
 
   .primary-cta {
-    @apply inline-flex min-h-13 items-center gap-2 rounded-full bg-magenta px-7 font-label text-xs font-bold uppercase tracking-[0.15em] text-white transition-all hover:-translate-y-0.5 hover:bg-violet focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet;
+    @apply inline-flex min-h-13 items-center gap-2 rounded-full bg-magenta px-7 text-[0.7rem] uppercase text-white transition-all hover:-translate-y-0.5 hover:bg-violet focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet;
+    font-family: Verdana, Geneva, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .action-button-font {
+    font-family: Verdana, Geneva, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
 
   .secondary-cta {

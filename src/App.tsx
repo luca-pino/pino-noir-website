@@ -119,7 +119,7 @@ export default function App() {
           </nav>
           <a
             href="#book"
-            className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-magenta px-4 font-label text-[0.66rem] font-bold uppercase tracking-[0.12em] text-white transition-all hover:-translate-y-0.5 hover:bg-violet focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet sm:px-5 sm:text-[0.72rem] sm:tracking-[0.13em]"
+            className="action-button-font group inline-flex min-h-11 items-center gap-2 rounded-full bg-magenta px-4 text-[0.62rem] uppercase text-white transition-all hover:-translate-y-0.5 hover:bg-violet focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet sm:px-5 sm:text-[0.68rem]"
           >
             <span>Book Now</span>
             <ArrowDown className="size-3.5 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
