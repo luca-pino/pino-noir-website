@@ -146,7 +146,7 @@
   }
 
   .primary-cta {
-    @apply inline-flex min-h-13 items-center gap-2 rounded-full bg-magenta px-7 text-[0.7rem] uppercase text-white transition-all hover:-translate-y-0.5 hover:bg-violet focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet;
+    @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/25 bg-transparent px-5 text-[0.65rem] uppercase text-paper/75 transition-colors hover:border-violet/65 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet;
     font-family: Verdana, Geneva, sans-serif;
     font-weight: 700;
     letter-spacing: 0.08em;
