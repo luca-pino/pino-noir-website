@@ -367,7 +367,7 @@ export default function App() {
               <p>The Pino Noir quartet is available for any event, wedding, party, or gathering — also, a smaller troupe can be assembled for more intimate occasions.</p>
             </div>
           </div>
-          <div className="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-3 sm:mt-16 sm:gap-5 lg:gap-7">
+          <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-5 lg:gap-7">
             {outfitGroups.map((group) => (
               <OutfitCarouselCard key={group.label} group={group} />
             ))}
