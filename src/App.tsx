@@ -24,8 +24,8 @@ const heroSlides = [
     alt: 'Luca Pino performing guitar with upright bass in black and white',
   },
   {
-    src: '/images/hero-carousel-04.jpg',
-    alt: 'Luca Pino performing guitar under magenta and blue stage lights',
+    src: '/images/hero-carousel-agua-caliente.jpg',
+    alt: 'Luca Pino smiling with his guitar in a white suit under blue and magenta stage lights',
   },
   {
     src: '/images/hero-carousel-06.jpg',
@@ -72,14 +72,19 @@ const outfitGroups: readonly OutfitGroup[] = [
     starColor: 'text-violet',
     slides: [
       {
+        src: '/images/pino-noir-trio-black-and-white.jpg',
+        alt: 'Pino Noir trio playing accordion, guitar, and violin in black and white',
+        objectPosition: 'center bottom',
+      },
+      {
         src: '/images/pino-noir-trio-new.jpg',
         alt: 'Pino Noir trio posed outdoors at night with upright bass, guitar, and accordion',
         scale: 1.15,
         transformOrigin: 'center 62%',
       },
       {
-        src: '/images/pino-noir-trio-rooftop.jpg',
-        alt: 'Pino Noir trio performing with violin, upright bass, and guitar on a rooftop',
+        src: '/images/pino-noir-trio-stage.jpg',
+        alt: 'Pino Noir trio performing with drums, upright bass, and guitar under string lights',
       },
     ],
   },
@@ -118,8 +123,9 @@ const outfitGroups: readonly OutfitGroup[] = [
         alt: 'Luca Pino posed with a guitar and rose on patterned tile',
       },
       {
-        src: '/images/luca-hire-agua-caliente.jpg',
-        alt: 'Luca Pino performing solo guitar under magenta and blue stage lights',
+        src: '/images/luca-hire-patio.jpg',
+        alt: 'Luca Pino in sunglasses and a light suit seated with his guitar on a patio',
+        objectPosition: 'center bottom',
       },
     ],
   },
@@ -164,12 +170,12 @@ function OutfitCarouselCard({ group }: { group: OutfitGroup }) {
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-ink/10" />
 
-        <figcaption className="absolute bottom-3 left-3 z-20 flex items-center gap-1.5 rounded-full border border-magenta/45 bg-ink/86 px-3 py-2 font-label text-[0.58rem] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md sm:bottom-4 sm:left-4 sm:gap-2 sm:px-4 sm:text-[0.66rem]">
+        <figcaption className="absolute bottom-12 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-magenta/45 bg-ink/86 px-3 py-2 font-label text-center text-[0.58rem] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-md sm:bottom-[4.25rem] sm:gap-2 sm:px-4 sm:text-[0.66rem]">
           <Sparkles className={`size-3 ${group.starColor} sm:size-3.5`} aria-hidden="true" />
           {group.label}
         </figcaption>
 
-        <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 sm:bottom-4 sm:right-4 sm:gap-2">
+        <div className="absolute inset-x-0 bottom-2 z-20 flex items-center justify-center gap-1.5 sm:bottom-4 sm:gap-2">
           <button
             type="button"
             onClick={showPrevious}
@@ -256,17 +262,17 @@ export default function App() {
         </div>
       </header>
 
-      <section id="top" className="hero-stage relative grid min-h-svh bg-ink lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="hero-copy-panel relative z-10 flex items-center px-5 pb-20 pt-32 sm:px-8 sm:pb-24 sm:pt-40 lg:px-12 lg:pb-24 lg:pt-36">
-          <div className="mx-auto w-full max-w-3xl lg:mx-0">
+      <div className="grid min-h-svh bg-ink lg:block">
+        <section id="top" aria-labelledby="pino-noir-heading" className="hero-copy-panel relative z-10 flex items-center px-5 pb-20 pt-32 sm:px-8 sm:pb-24 sm:pt-40 lg:px-12 lg:pb-16 lg:pt-36">
+          <div className="mx-auto w-full max-w-3xl text-center lg:max-w-6xl">
             <p className="section-kicker mb-6 text-violet">About</p>
-            <h1 className="font-display max-w-[11ch] text-[clamp(4rem,9vw,8.8rem)] font-black leading-[0.82] tracking-[-0.055em] text-paper">
+            <h1 id="pino-noir-heading" className="mx-auto max-w-[11ch] font-display text-[clamp(4rem,9vw,8.8rem)] font-black leading-[0.82] tracking-[-0.055em] text-paper">
               Pino Noir.
             </h1>
-            <p className="mt-8 max-w-[42rem] text-base leading-7 text-paper/72 sm:text-lg sm:leading-8">
+            <p className="mx-auto mt-8 max-w-[42rem] text-base leading-7 text-paper/72 sm:text-lg sm:leading-8">
               Pino Noir is a red-hot &apos;electric&apos; gypsy jazz band, led by Los Angeles born guitarist Luca Pino. Their aim is to revitalize the atmosphere of the underground jazz scene in 1930&apos;s Paris, with nothing but virtuosity and panache. Available to hire for any occasion.
             </p>
-            <figure className="mt-8 max-w-[42rem] overflow-hidden rounded-[1.5rem] border border-violet/35 bg-night shadow-[0_30px_80px_rgb(0_0_0/40%)]">
+            <figure className="mx-auto mt-8 max-w-[42rem] overflow-hidden rounded-[1.5rem] border border-violet/35 bg-night shadow-[0_30px_80px_rgb(0_0_0/40%)] lg:max-w-none">
               <video
                 controls
                 playsInline
@@ -279,75 +285,71 @@ export default function App() {
                 Your browser does not support embedded video.
               </video>
             </figure>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <a href="#book" className="primary-cta">
-                Check availability
-                <ArrowUpRight className="size-4" aria-hidden="true" />
-              </a>
-            </div>
           </div>
-        </div>
+        </section>
 
-        <figure
-          className="relative mx-5 mb-16 min-h-[34rem] self-center overflow-hidden border border-magenta/60 bg-ink shadow-[0_30px_90px_rgb(0_0_0/45%)] sm:mx-8 sm:min-h-[38rem] lg:mx-8 lg:mb-0 lg:h-[calc(100svh-10rem)] lg:min-h-0 lg:max-h-[56rem]"
-          aria-roledescription="carousel"
-          aria-label="Luca Pino photo carousel"
-        >
-          <StarDotBand className="inset-x-7 top-1.5 h-5 sm:inset-x-10 sm:top-2" />
-          <StarDotBand className="inset-x-7 bottom-1.5 h-5 sm:inset-x-10 sm:bottom-2" />
-          <div className="absolute inset-x-3 bottom-8 top-8 overflow-hidden bg-ink ring-1 ring-violet/55 sm:inset-x-4 sm:bottom-10 sm:top-10">
-            <img
-              key={currentHero.src}
-              src={currentHero.src}
-              alt={currentHero.alt}
-              className="absolute inset-0 h-full w-full animate-[hero-fade_450ms_ease-out] object-cover object-center"
-              fetchPriority={heroSlide === 0 ? 'high' : 'auto'}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/10 lg:bg-gradient-to-r lg:from-ink/55 lg:via-transparent lg:to-transparent" />
-            <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2 sm:bottom-5 sm:right-5">
-              <button
-                type="button"
-                onClick={showPreviousHero}
-                className="grid size-10 place-items-center rounded-full border border-violet/60 bg-ink/82 text-white backdrop-blur-md transition-colors hover:border-magenta hover:bg-magenta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
-                aria-label="Show previous portrait"
-              >
-                <ArrowLeft className="size-4" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={showNextHero}
-                className="grid size-10 place-items-center rounded-full border border-violet/60 bg-ink/82 text-white backdrop-blur-md transition-colors hover:border-magenta hover:bg-magenta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
-                aria-label="Show next portrait"
-              >
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="absolute bottom-5 left-4 z-20 flex items-center gap-2 sm:bottom-6 sm:left-5" aria-label="Choose portrait">
-              {heroSlides.map((slide, index) => (
+        <section aria-label="Portrait gallery" className="contents lg:block lg:border-t lg:border-violet/25 lg:bg-night lg:px-12 lg:py-16">
+          <figure
+            className="relative mx-5 mb-16 min-h-[34rem] self-center overflow-hidden border border-magenta/60 bg-ink shadow-[0_30px_90px_rgb(0_0_0/45%)] sm:mx-8 sm:min-h-[38rem] lg:mx-auto lg:mb-0 lg:aspect-[4/5] lg:w-full lg:min-h-0 lg:max-w-[min(38rem,70svh)]"
+            aria-roledescription="carousel"
+            aria-label="Luca Pino photo carousel"
+          >
+            <StarDotBand className="inset-x-7 top-1.5 h-5 sm:inset-x-10 sm:top-2" />
+            <StarDotBand className="inset-x-7 bottom-1.5 h-5 sm:inset-x-10 sm:bottom-2" />
+            <div className="absolute inset-x-3 bottom-8 top-8 overflow-hidden bg-ink ring-1 ring-violet/55 sm:inset-x-4 sm:bottom-10 sm:top-10">
+              <img
+                key={currentHero.src}
+                src={currentHero.src}
+                alt={currentHero.alt}
+                className="absolute inset-0 h-full w-full animate-[hero-fade_450ms_ease-out] object-cover object-center"
+                fetchPriority={heroSlide === 0 ? 'high' : 'auto'}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/10 lg:bg-gradient-to-r lg:from-ink/55 lg:via-transparent lg:to-transparent" />
+              <div className="absolute bottom-4 right-4 z-20 flex items-center gap-2 sm:bottom-5 sm:right-5">
                 <button
-                  key={slide.src}
                   type="button"
-                  onClick={() => setHeroSlide(index)}
-                  className={`h-2.5 rounded-full transition-all ${index === heroSlide ? 'w-8 bg-magenta' : 'w-2.5 bg-violet/60 hover:bg-violet'}`}
-                  aria-label={`Show portrait ${index + 1} of ${heroSlides.length}`}
-                  aria-current={index === heroSlide ? 'true' : undefined}
-                />
-              ))}
+                  onClick={showPreviousHero}
+                  className="grid size-10 place-items-center rounded-full border border-violet/60 bg-ink/82 text-white backdrop-blur-md transition-colors hover:border-magenta hover:bg-magenta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                  aria-label="Show previous portrait"
+                >
+                  <ArrowLeft className="size-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={showNextHero}
+                  className="grid size-10 place-items-center rounded-full border border-violet/60 bg-ink/82 text-white backdrop-blur-md transition-colors hover:border-magenta hover:bg-magenta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet"
+                  aria-label="Show next portrait"
+                >
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+              <div className="absolute bottom-5 left-4 z-20 flex items-center gap-2 sm:bottom-6 sm:left-5" aria-label="Choose portrait">
+                {heroSlides.map((slide, index) => (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    onClick={() => setHeroSlide(index)}
+                    className={`h-2.5 rounded-full transition-all ${index === heroSlide ? 'w-8 bg-magenta' : 'w-2.5 bg-violet/60 hover:bg-violet'}`}
+                    aria-label={`Show portrait ${index + 1} of ${heroSlides.length}`}
+                    aria-current={index === heroSlide ? 'true' : undefined}
+                  />
+                ))}
+              </div>
+              <span className="sr-only" aria-live="polite">
+                Portrait {heroSlide + 1} of {heroSlides.length}: {currentHero.alt}
+              </span>
             </div>
-            <span className="sr-only" aria-live="polite">
-              Portrait {heroSlide + 1} of {heroSlides.length}: {currentHero.alt}
-            </span>
-          </div>
-        </figure>
-      </section>
+          </figure>
+        </section>
+      </div>
 
       <section id="about" className="about-stage scroll-mt-24 px-5 py-24 text-paper sm:px-8 sm:py-32 lg:px-12">
         <div className="mx-auto max-w-[1500px]">
-          <div className="mx-auto w-full max-w-5xl">
+          <div className="mx-auto w-full max-w-5xl text-center">
             <p className="section-kicker mb-6 text-magenta">Bands</p>
-            <h2 className="font-display max-w-[10ch] text-[clamp(3.7rem,7vw,7.2rem)] font-black leading-[0.82] tracking-[-0.055em]">Outfits for hire</h2>
-            <div className="mt-10 max-w-[42rem] text-base leading-7 text-paper/72 sm:text-lg sm:leading-8">
-              <p>The Pino Noir quartet is available for any event, wedding, party, or gathering — but also, a smaller troupe can be assembled for more intimate occasions.</p>
+            <h2 className="mx-auto max-w-[10ch] text-balance font-display text-[clamp(3.7rem,7vw,7.2rem)] font-black leading-[0.82] tracking-[-0.055em]">Outfits for hire</h2>
+            <div className="mx-auto mt-10 max-w-[42rem] text-base leading-7 text-paper/72 sm:text-lg sm:leading-8">
+              <p>The Pino Noir quartet is available for any event, wedding, party, or gathering — also, a smaller troupe can be assembled for more intimate occasions.</p>
             </div>
           </div>
           <div className="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-3 sm:mt-16 sm:gap-5 lg:gap-7">
@@ -361,9 +363,9 @@ export default function App() {
       <section id="watch" className="scroll-mt-24 bg-night px-5 py-24 text-white sm:px-8 sm:py-32 lg:px-12">
         <div className="mx-auto max-w-[1500px]">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)] lg:items-center lg:gap-14">
-            <div>
+            <div className="text-center">
               <p className="section-kicker text-violet">Listen</p>
-              <h2 className="font-display mt-5 text-[clamp(3.7rem,7vw,7.5rem)] font-black leading-[0.82] tracking-[-0.055em]">&quot;The Lafayette Sessions&quot;</h2>
+              <h2 className="mt-5 text-balance font-display text-[clamp(3.7rem,7vw,7.5rem)] font-black leading-[0.82] tracking-[-0.055em]">&quot;The Lafayette Sessions&quot;</h2>
             </div>
             <figure className="mx-auto w-full max-w-[20rem] border border-magenta/70 bg-black p-2 shadow-[0_24px_70px_rgb(0_0_0/45%)] ring-1 ring-violet/30 sm:max-w-[22rem] lg:mx-0 lg:max-w-none lg:justify-self-end">
               <img
@@ -382,10 +384,10 @@ export default function App() {
 
       <section id="book" className="booking-stage scroll-mt-24 px-5 py-24 text-white sm:px-8 sm:py-32 lg:px-12">
         <div className="mx-auto grid max-w-[1500px] gap-14 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="lg:sticky lg:top-36 lg:self-start">
+          <div className="text-center lg:sticky lg:top-36 lg:self-start">
             <p className="section-kicker text-magenta">Bookings</p>
-            <h2 className="font-display mt-5 max-w-[8ch] text-[clamp(4rem,7vw,7.5rem)] font-black leading-[0.82] tracking-[-0.055em]">Have a date in mind?</h2>
-            <figure className="mt-9 hidden w-full max-w-[18rem] rounded-[1.75rem] border border-magenta/55 bg-night p-2 shadow-[0_24px_70px_rgb(0_0_0/38%)] ring-1 ring-violet/25 lg:block">
+            <h2 className="mx-auto mt-5 max-w-[8ch] text-balance font-display text-[clamp(4rem,7vw,7.5rem)] font-black leading-[0.82] tracking-[-0.055em]">Have a date in mind?</h2>
+            <figure className="mx-auto mt-9 hidden w-full max-w-[18rem] rounded-[1.75rem] border border-magenta/55 bg-night p-2 shadow-[0_24px_70px_rgb(0_0_0/38%)] ring-1 ring-violet/25 lg:block">
               <img
                 src="/images/booking-gypsy-wagon.jpg"
                 alt="A guitar resting outside a brightly painted red gypsy wagon"
@@ -399,13 +401,13 @@ export default function App() {
       </section>
 
       <footer className="border-t border-violet/25 bg-ink px-5 py-14 text-white sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-[1500px] flex-col gap-10 sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex items-end gap-5">
+        <div className="mx-auto flex max-w-[1500px] flex-col items-center gap-8 text-center">
+          <div className="flex flex-col items-center gap-3">
             <img src="/brand/pino-noir-wordmark.png" alt="Pino Noir" className="h-24 w-auto" />
-            <p className="mb-2 font-label text-[0.66rem] font-bold uppercase leading-5 tracking-[0.15em] text-paper/42">Los Angeles<br />Gypsy Jazz</p>
+            <p className="font-label text-[0.66rem] font-bold uppercase leading-5 tracking-[0.15em] text-paper/42">Los Angeles Gypsy Jazz</p>
           </div>
-          <div className="flex flex-col gap-4 sm:items-end">
-            <div className="flex flex-wrap gap-x-5 gap-y-3 sm:justify-end">
+          <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-wrap justify-center gap-x-5 gap-y-3">
               <a href={instagramUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-label text-xs font-bold uppercase tracking-[0.15em] text-violet transition-colors hover:text-magenta">
                 Instagram @_pinonoir_
                 <ArrowUpRight className="size-4" aria-hidden="true" />

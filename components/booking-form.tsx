@@ -40,7 +40,7 @@ export function BookingForm() {
 
   return (
     <div>
-      <form onSubmit={handleSubmit} className="rounded-[2rem] border border-violet/35 bg-[#0d0b12]/95 p-5 text-white shadow-[0_30px_90px_rgb(0_0_0/35%)] sm:p-8">
+      <form onSubmit={handleSubmit} className="rounded-[2rem] border border-violet/35 bg-[#0d0b12]/95 p-5 text-center text-white shadow-[0_30px_90px_rgb(0_0_0/35%)] sm:p-8 [&_[data-slot=field-label]]:justify-center [&_[data-slot=input]]:text-center [&_[data-slot=native-select]]:text-center [&_[data-slot=textarea]]:text-center">
         <FieldGroup>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field>
@@ -86,7 +86,7 @@ export function BookingForm() {
             <Textarea id="message" name="message" required rows={5} placeholder="A few details about the event, the room, and what you have in mind." className="min-h-32 rounded-xl border-violet/35 bg-white/6 px-4 py-3 text-base text-white placeholder:text-white/35 focus-visible:border-magenta focus-visible:ring-magenta/20" />
           </Field>
 
-          <Button type="submit" size="lg" className="action-button-font mt-1 min-h-14 w-full rounded-full bg-magenta px-7 text-[0.7rem] uppercase text-white hover:-translate-y-0.5 hover:bg-violet sm:w-auto">
+          <Button type="submit" size="lg" className="action-button-font mt-1 min-h-14 w-full self-center rounded-full bg-magenta px-7 text-[0.7rem] uppercase text-white hover:-translate-y-0.5 hover:bg-violet sm:w-auto">
             Send
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </Button>

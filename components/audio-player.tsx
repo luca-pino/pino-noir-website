@@ -91,7 +91,7 @@ export function AudioPlayer() {
               const playing = selected && isPlaying;
 
               return (
-                <div key={track.title} className="flex items-center gap-4 py-4">
+                <div key={track.title} className="grid grid-cols-[3rem_minmax(0,1fr)_3rem] items-center gap-2 py-4 sm:gap-4">
                   <Button
                     type="button"
                     variant="outline"
@@ -105,14 +105,14 @@ export function AudioPlayer() {
                   <button
                     type="button"
                     onClick={() => chooseTrack(index)}
-                    className="min-w-0 flex-1 text-left focus-visible:rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet"
+                    className="min-w-0 text-center focus-visible:rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet"
                   >
                     <span className={`block font-display text-2xl font-bold ${selected ? 'text-magenta' : 'text-white'}`}>{track.title}</span>
                     <span className="font-label text-[0.66rem] font-bold uppercase tracking-[0.14em] text-white/45">
                       Pino Noir · {formatTime(track.duration)}
                     </span>
                   </button>
-                  <span className="font-display text-xl text-white/25">0{index + 1}</span>
+                  <span className="justify-self-center font-display text-xl text-white/25">0{index + 1}</span>
                 </div>
               );
             })}
@@ -120,14 +120,14 @@ export function AudioPlayer() {
         </div>
 
         <div className="flex min-h-80 flex-col justify-between bg-[#171229] p-6 sm:p-9">
-          <div className="flex items-start justify-between gap-5">
+          <div className="relative px-8 text-center">
             <div>
               <p className="font-label text-[0.68rem] font-bold uppercase tracking-[0.18em] text-white/55">Now selected</p>
               <p className="mt-2 font-display text-[clamp(2.5rem,5vw,5rem)] font-black leading-none tracking-[-0.04em] text-white">
                 {activeTrack.title}
               </p>
             </div>
-            <Volume2 className="mt-1 size-5 text-violet" aria-hidden="true" />
+            <Volume2 className="absolute right-0 top-1 size-5 text-violet" aria-hidden="true" />
           </div>
 
           <div className="mt-12">
