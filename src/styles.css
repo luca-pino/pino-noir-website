@@ -126,8 +126,12 @@
       linear-gradient(145deg, #0b0910 0%, #15101d 58%, #0a0910 100%);
   }
 
+  .nav-type {
+    @apply font-kicker text-[0.95rem] font-extrabold uppercase leading-none tracking-[0.11em];
+  }
+
   .nav-link {
-    @apply font-kicker text-[0.95rem] font-extrabold uppercase leading-none tracking-[0.11em] text-paper/75 transition-colors hover:text-magenta focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet;
+    @apply text-paper/75 transition-colors hover:text-magenta focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet;
   }
 
   .section-kicker {

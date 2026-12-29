@@ -1,6 +1,5 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -37,7 +36,7 @@ const heroSlides = [
     alt: 'Luca Pino performing guitar with upright bass in black and white',
   },
   {
-    src: '/images/hero-carousel-agua-caliente.jpg',
+    src: '/images/hero-carousel-agua-caliente-cropped.jpg',
     alt: 'Luca Pino smiling with his guitar in a white suit under blue and magenta stage lights',
   },
   {
@@ -90,10 +89,9 @@ const outfitGroups: readonly OutfitGroup[] = [
         objectPosition: 'center bottom',
       },
       {
-        src: '/images/pino-noir-trio-new.jpg',
+        src: '/images/pino-noir-trio-night-portrait.jpg',
         alt: 'Pino Noir trio posed outdoors at night with upright bass, guitar, and accordion',
-        scale: 1.15,
-        transformOrigin: 'center 62%',
+        objectPosition: 'center 65%',
       },
       {
         src: '/images/pino-noir-trio-stage.jpg',
@@ -255,7 +253,7 @@ export default function App() {
                   key={link.href}
                   {...link}
                   closeOnClick
-                  className="flex min-h-11 cursor-pointer items-center rounded-md px-3 font-kicker text-[0.95rem] font-extrabold uppercase leading-none tracking-[0.11em] outline-hidden data-highlighted:bg-white data-highlighted:text-black"
+                  className="nav-type flex min-h-11 cursor-pointer items-center rounded-md px-3 outline-hidden data-highlighted:bg-white data-highlighted:text-black"
                 >
                   {label}
                 </MenuPrimitive.LinkItem>
@@ -264,15 +262,14 @@ export default function App() {
           </DropdownMenu>
           <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
             {navigationLinks.map(({ label, ...link }) => (
-              <a key={link.href} {...link} className="nav-link">{label}</a>
+              <a key={link.href} {...link} className="nav-type nav-link">{label}</a>
             ))}
           </nav>
           <a
             href="#book"
-            className="action-button-font group inline-flex min-h-11 items-center gap-2 rounded-full bg-magenta px-4 text-[0.62rem] uppercase text-white transition-all hover:-translate-y-0.5 hover:bg-violet focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet sm:px-5 sm:text-[0.68rem]"
+            className="nav-type inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-4 text-white transition-colors hover:text-magenta focus-visible:rounded-sm focus-visible:text-magenta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet sm:px-5 lg:text-[1.9rem]"
           >
-            <span>Book Now</span>
-            <ArrowDown className="size-3.5 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+            Book Now
           </a>
         </div>
       </header>
