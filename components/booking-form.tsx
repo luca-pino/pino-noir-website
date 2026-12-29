@@ -55,7 +55,7 @@ export function BookingForm() {
 
           <div className="grid gap-5 sm:grid-cols-2">
             <Field>
-              <FieldLabel htmlFor="phone" className="font-label text-xs font-bold uppercase tracking-[0.13em] text-white/65">Phone <span className="normal-case tracking-normal text-white/35">optional</span></FieldLabel>
+              <FieldLabel htmlFor="phone" className="font-label text-xs font-bold uppercase tracking-[0.13em] text-white/65">Phone</FieldLabel>
               <Input id="phone" name="phone" type="tel" autoComplete="tel" placeholder="(323) 555-0123" className="h-12 rounded-xl border-violet/35 bg-white/6 px-4 text-base text-white placeholder:text-white/35 focus-visible:border-magenta focus-visible:ring-magenta/20" />
             </Field>
             <Field>
@@ -73,7 +73,15 @@ export function BookingForm() {
           <div className="grid gap-5 sm:grid-cols-2">
             <Field>
               <FieldLabel htmlFor="date" className="font-label text-xs font-bold uppercase tracking-[0.13em] text-white/65">Event date</FieldLabel>
-              <Input id="date" name="date" type="date" required className="h-12 rounded-xl border-violet/35 bg-white/6 px-4 text-base text-white [color-scheme:dark] focus-visible:border-magenta focus-visible:ring-magenta/20" />
+              <div className="h-12 min-w-0 overflow-hidden rounded-xl border border-violet/35 bg-white/6 has-[:focus-visible]:border-magenta has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-magenta/20">
+                <Input
+                  id="date"
+                  name="date"
+                  type="date"
+                  required
+                  className="block h-full max-w-full appearance-none rounded-none border-0 bg-transparent px-0 text-base text-white [color-scheme:dark] focus-visible:ring-0 sm:px-4"
+                />
+              </div>
             </Field>
             <Field>
               <FieldLabel htmlFor="location" className="font-label text-xs font-bold uppercase tracking-[0.13em] text-white/65">Location</FieldLabel>

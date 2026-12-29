@@ -1,8 +1,10 @@
+import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Menu,
   Sparkle,
   Sparkles,
 } from 'lucide-react';
@@ -10,9 +12,20 @@ import { useState } from 'react';
 
 import { AudioPlayer } from '@/components/audio-player';
 import { BookingForm } from '@/components/booking-form';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 const instagramUrl = 'https://www.instagram.com/_pinonoir_/';
 const bandcampUrl = 'https://lucapino.bandcamp.com/album/the-lafayette-sessions';
+
+const navigationLinks = [
+  { label: 'About', href: '#top' },
+  { label: 'Bands', href: '#about' },
+  { label: 'Listen', href: '#watch' },
+  { label: 'Instagram', href: instagramUrl, target: '_blank', rel: 'noreferrer' },
+  { label: 'Bandcamp', href: bandcampUrl, target: '_blank', rel: 'noreferrer' },
+];
+
+const logoMenuLinks = [...navigationLinks, { label: 'Book Now', href: '#book' }];
 
 const heroSlides = [
   {
@@ -224,33 +237,35 @@ export default function App() {
     <main className="min-h-screen overflow-hidden bg-background text-foreground">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-violet/30 bg-ink/95 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-[1600px] items-center justify-between px-5 sm:h-24 sm:px-8 lg:px-12">
-          <a href="#top" aria-label="Pino Noir home" className="shrink-0">
-            <img
-              src="/brand/pino-noir-wordmark.png"
-              alt="Pino Noir"
-              className="h-14 w-auto object-contain sm:h-16"
-            />
-          </a>
+          <DropdownMenu modal={false}>
+            <DropdownMenuTrigger
+              aria-label="Pino Noir navigation"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-sm text-white/65 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white data-popup-open:text-white"
+            >
+              <img
+                src="/brand/pino-noir-wordmark.png"
+                alt=""
+                className="h-14 w-auto object-contain sm:h-16"
+              />
+              <Menu aria-hidden="true" className="size-4" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent sideOffset={12} className="w-52 max-w-(--available-width) rounded-xl border border-white/25 bg-black p-1.5 text-white shadow-xl ring-0">
+              {logoMenuLinks.map(({ label, ...link }) => (
+                <MenuPrimitive.LinkItem
+                  key={link.href}
+                  {...link}
+                  closeOnClick
+                  className="flex min-h-11 cursor-pointer items-center rounded-md px-3 font-kicker text-[0.95rem] font-extrabold uppercase leading-none tracking-[0.11em] outline-hidden data-highlighted:bg-white data-highlighted:text-black"
+                >
+                  {label}
+                </MenuPrimitive.LinkItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
           <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
-            <a href="#top" className="nav-link">About</a>
-            <a href="#about" className="nav-link">Bands</a>
-            <a href="#watch" className="nav-link">Listen</a>
-            <a
-              href={instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="nav-link"
-            >
-              Instagram
-            </a>
-            <a
-              href={bandcampUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="nav-link"
-            >
-              Bandcamp
-            </a>
+            {navigationLinks.map(({ label, ...link }) => (
+              <a key={link.href} {...link} className="nav-link">{label}</a>
+            ))}
           </nav>
           <a
             href="#book"
@@ -381,6 +396,21 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        controls
+        aria-label="Pino Noir Quartet performing live"
+        width={1920}
+        height={1080}
+        className="block h-auto w-full"
+      >
+        <source src="/media/pino-noir-quartet-silent.mp4" type="video/mp4" />
+        Your browser does not support embedded video.
+      </video>
 
       <section id="book" className="booking-stage scroll-mt-24 px-5 py-24 text-white sm:px-8 sm:py-32 lg:px-12">
         <div className="mx-auto grid max-w-[1500px] gap-14 lg:grid-cols-[0.8fr_1.2fr]">
