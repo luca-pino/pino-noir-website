@@ -162,17 +162,17 @@ function OutfitCarouselCard({ group }: { group: OutfitGroup }) {
 
   return (
     <figure
-      className="relative aspect-square overflow-hidden border border-magenta/55 bg-ink p-2 shadow-[0_24px_70px_rgb(0_0_0/42%)] sm:p-3"
+      className="relative aspect-square w-full overflow-hidden border border-magenta/55 bg-ink shadow-[0_24px_70px_rgb(0_0_0/42%)]"
       aria-roledescription="carousel"
       aria-label={`${group.label} photo carousel`}
     >
-      <div className="relative h-full overflow-hidden ring-1 ring-violet/55">
+      <div className="absolute inset-2 overflow-hidden border border-violet/55 sm:inset-3">
         <img
           key={currentSlide.src}
           src={currentSlide.src}
           alt={currentSlide.alt}
           loading="lazy"
-          className="h-full w-full animate-[hero-fade_450ms_ease-out] object-cover"
+          className="absolute inset-0 h-full w-full animate-[hero-fade_450ms_ease-out] object-cover"
           style={{
             objectPosition: currentSlide.objectPosition ?? 'center',
             transform: currentSlide.scale ? `scale(${currentSlide.scale})` : undefined,
@@ -267,7 +267,7 @@ export default function App() {
           </nav>
           <a
             href="#book"
-            className="nav-type inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-4 text-white transition-colors hover:text-magenta focus-visible:rounded-sm focus-visible:text-magenta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet sm:px-5 lg:text-[1.9rem]"
+            className="nav-type inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-4 text-white transition-colors hover:text-magenta focus-visible:rounded-sm focus-visible:text-magenta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet sm:px-5"
           >
             Book Now
           </a>
