@@ -16,24 +16,29 @@ export function BookingForm() {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const name = String(data.get('name') ?? '').trim();
+    const phone = String(data.get('phone') ?? '').trim();
     const eventType = String(data.get('eventType') ?? '').trim();
     const date = String(data.get('date') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
     const subject = `Pino Noir booking inquiry — ${eventType} — ${date}`;
     const body = [
       'Hello Pino Noir,',
       '',
       'I would like to check your availability.',
       '',
+      'CONTACT INFORMATION',
       `Name: ${name}`,
       `Email: ${data.get('email')}`,
-      `Phone: ${data.get('phone') || 'Not provided'}`,
+      `Phone: ${phone || 'Not provided'}`,
+      '',
+      'EVENT INFORMATION',
       `Event type: ${eventType}`,
-      `Date: ${date}`,
+      `Event date: ${date}`,
       `Location: ${data.get('location')}`,
       '',
-      'Event details:',
-      `${data.get('message')}`,
-    ].join('\n');
+      'EVENT NOTES',
+      message,
+    ].join('\n').replace(/\r\n|\r|\n/g, '\r\n');
 
     window.location.href = `mailto:${bookingEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
